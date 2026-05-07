@@ -1,0 +1,57 @@
+/* ===== Effects Styles ===== */
+.red-flash-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle, rgba(255, 23, 68, 0.6) 0%, rgba(255, 0, 0, 0.3) 60%, transparent 100%);
+  z-index: 200;
+  pointer-events: none;
+  animation: red-flash 0.6s ease-out forwards;
+}
+
+.combo-popup {
+  position: fixed;
+  z-index: 150;
+  pointer-events: none;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--neon-yellow);
+  text-shadow:
+    0 0 10px var(--neon-yellow),
+    0 0 30px var(--neon-orange),
+    0 0 60px var(--neon-orange);
+  animation: combo-burst 0.7s ease-out forwards;
+}
+
+.broken-glass-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 190;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+}
+
+.glass-shard {
+  background: rgba(255, 23, 68, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: glass-shard-fly 0.8s ease-out forwards;
+}
+
+@keyframes glass-shard-fly {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.3);
+    opacity: 0;
+  }
+}
