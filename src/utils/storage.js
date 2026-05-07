@@ -35,17 +35,19 @@ export function clearSession() {
 export function getHighScore(email) {
   try {
     const scores = JSON.parse(localStorage.getItem(HIGHSCORE_KEY)) || {};
-    return scores[email] || 0;
+    return scores[email]?.score || 0;
   } catch {
     return 0;
   }
 }
 
-export function setHighScore(email, score) {
+export function setHighScore(email, score, name) {
   try {
     const scores = JSON.parse(localStorage.getItem(HIGHSCORE_KEY)) || {};
-    if (score > (scores[email] || 0)) {
-      scores[email] = score;
+    const currentEntry = scores[email] || { score: 0, name: name };
+    
+    if (score > currentEntry.score) {
+      scores[email] = { score, name };
       localStorage.setItem(HIGHSCORE_KEY, JSON.stringify(scores));
       return true; // new high score
     }
@@ -60,7 +62,11 @@ export function getLeaderboard() {
   try {
     const scores = JSON.parse(localStorage.getItem(HIGHSCORE_KEY)) || {};
     return Object.entries(scores)
-      .map(([email, score]) => ({ email, score }))
+      .map(([email, data]) => ({ 
+        email, 
+        name: data.name || email.split('@')[0], 
+        score: data.score 
+      }))
       .sort((a, b) => b.score - a.score);
   } catch {
     return [];

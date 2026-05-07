@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import Leaderboard from '../Game/Leaderboard';
 import GlowButton from '../common/GlowButton';
 import { getHighScore, setHighScore } from '../../utils/storage';
 import './GameOver.css';
 
-export default function GameOver({ score, reason, email, onReplay, onLogout }) {
+export default function GameOver({ score, reason, email, name, onReplay, onHome, onLogout }) {
   const [displayScore, setDisplayScore] = useState(0);
   const [highScore, setHS] = useState(0);
   const [isNewRecord, setIsNewRecord] = useState(false);
@@ -12,7 +13,7 @@ export default function GameOver({ score, reason, email, onReplay, onLogout }) {
   useEffect(() => {
     const hs = getHighScore(email);
     setHS(hs);
-    const newRecord = setHighScore(email, score);
+    const newRecord = setHighScore(email, score, name);
     setIsNewRecord(newRecord);
     if (newRecord) setHS(score);
 
@@ -26,7 +27,8 @@ export default function GameOver({ score, reason, email, onReplay, onLogout }) {
     }, 25);
 
     return () => clearInterval(interval);
-  }, [score, email]);
+  }, [score, email, name]);
+
 
   return (
     <motion.div
@@ -82,10 +84,14 @@ export default function GameOver({ score, reason, email, onReplay, onLogout }) {
           <GlowButton variant="success" large onClick={onReplay}>
             🔄 PLAY AGAIN
           </GlowButton>
+          <GlowButton variant="info" onClick={onHome}>
+            🏠 HOME
+          </GlowButton>
           <GlowButton variant="danger" onClick={onLogout}>
-            🚪 LOGOUT
+            👤 CHANGE USER
           </GlowButton>
         </div>
+
       </motion.div>
     </motion.div>
   );

@@ -1,19 +1,35 @@
-import useAuth from './hooks/useAuth';
-import AuthScreen from './components/Auth/AuthScreen';
+import React, { useState } from 'react';
 import GameArena from './components/Game/GameArena';
 import BackgroundParticles from './components/Effects/BackgroundParticles';
-import './App.css';
+import UserInfoForm from './components/common/UserInfoForm';
 
+/**
+ * Simplified Navigation Flow:
+ * 1. UserInfoForm - collect name & email.
+ * 2. GameArena - starts in 'idle' state (Start Screen).
+ */
 export default function App() {
-  const { user, isLoggedIn, login, signup, logout } = useAuth();
+  const [currentUser, setCurrentUser] = useState(null);
+
+  const handleUserSubmit = (userInfo) => {
+    setCurrentUser(userInfo);
+  };
+
+  const handleLogout = () => {
+    setCurrentUser(null);
+  };
 
   return (
     <>
       <BackgroundParticles />
-      {isLoggedIn ? (
-        <GameArena email={user.email} onLogout={logout} />
+      {!currentUser ? (
+        <UserInfoForm onSubmit={handleUserSubmit} />
       ) : (
-        <AuthScreen onLogin={login} onSignup={signup} />
+        <GameArena
+          email={currentUser.email}
+          name={currentUser.name}
+          onLogout={handleLogout}
+        />
       )}
     </>
   );

@@ -12,6 +12,7 @@
   animation: gradient-shift 12s ease infinite;
 }
 
+
 .game-arena {
   position: relative;
   width: 100%;
@@ -112,7 +113,48 @@
     font-size: 2rem;
     letter-spacing: 3px;
   }
+
   .game-start-subtitle {
     font-size: 0.95rem;
   }
+}
+
+.leaderboard-wrapper {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+
+  z-index: 1000;
+}
+
+.leaderboard-btn {
+  padding: 14px 22px;
+
+  border: none;
+  border-radius: 18px;
+
+  background: rgba(15, 15, 35, 0.9);
+
+  color: white;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.35);
+
+  transition: 0.3s ease;
+}
+
+.leaderboard-btn:hover {
+  background: rgba(30, 30, 55, 0.95);
+
+  box-shadow:
+    0 0 20px rgba(255, 215, 0, 0.2);
 }

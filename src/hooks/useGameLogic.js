@@ -96,6 +96,14 @@ export default function useGameLogic() {
   }, []);
 
   // -- End game --
+  const resetGame = () => {
+    setScore(0);
+    setCombo(0);
+    setTimeLeft(GAME_DURATION);
+    setFlyingLogos([]);
+    setGameOverReason('');
+    setGameState('idle');
+  };
   const endGame = useCallback((reason) => {
     setGameState('gameover');
     setGameOverReason(reason);
@@ -193,6 +201,7 @@ export default function useGameLogic() {
     wrongClickPos,
     comboPopup,
     startGame,
+    resetGame,
     endGame,
     handleLogoClick,
   };

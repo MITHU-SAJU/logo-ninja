@@ -7,101 +7,115 @@ const RANK_MEDALS = ['🥇', '🥈', '🥉'];
 
 export default function Leaderboard({ currentEmail }) {
   const [entries, setEntries] = useState([]);
-  const [isOpen, setIsOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     setEntries(getLeaderboard());
-  }, [isOpen]);
+  }, []);
 
-  const currentRank = entries.findIndex((e) => e.email === currentEmail) + 1;
+  const currentRank =
+    entries.findIndex(
+      (e) => e.email === currentEmail
+    ) + 1;
 
   return (
     <>
-      {/* Toggle button */}
+      {/* Button */}
       <motion.button
-        className="leaderboard-toggle"
-        onClick={() => setIsOpen((v) => !v)}
+        className="leaderboard-btn"
+        onClick={() => setOpen(true)}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        title="Leaderboard"
       >
         🏆 Leaderboard
       </motion.button>
 
-      {/* Panel */}
+      {/* Popup */}
       <AnimatePresence>
-        {isOpen && (
+        {open && (
           <motion.div
             className="leaderboard-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setIsOpen(false)}
+            onClick={() => setOpen(false)}
           >
             <motion.div
               className="leaderboard-panel"
-              initial={{ scale: 0.85, opacity: 0, y: 30 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.85, opacity: 0, y: 30 }}
-              transition={{ type: 'spring', damping: 22, stiffness: 260 }}
-              onClick={(e) => e.stopPropagation()}
+              initial={{
+                opacity: 0,
+                scale: 0.8,
+                y: 40,
+              }}
+              animate={{
+                opacity: 1,
+                scale: 1,
+                y: 0,
+              }}
+              exit={{
+                opacity: 0,
+                scale: 0.8,
+                y: 40,
+              }}
+              transition={{
+                type: 'spring',
+                stiffness: 220,
+                damping: 20,
+              }}
+              onClick={(e) =>
+                e.stopPropagation()
+              }
             >
+              {/* Header */}
               <div className="leaderboard-header">
-                <span className="leaderboard-icon">🏆</span>
-                <h2 className="leaderboard-title">LEADERBOARD</h2>
+                <h2>🏆 Leaderboard</h2>
+
+                <button
+                  className="leaderboard-close"
+                  onClick={() =>
+                    setOpen(false)
+                  }
+                >
+                  ✕
+                </button>
               </div>
 
+              {/* Rank */}
               {currentRank > 0 && (
-                <div className="leaderboard-your-rank">
-                  Your rank: <span className="rank-number">#{currentRank}</span>
+                <div className="leaderboard-rank-box">
+                  Your Rank:
+                  <span>
+                    #{currentRank}
+                  </span>
                 </div>
               )}
 
+              {/* Entries */}
               <div className="leaderboard-list">
-                {entries.length === 0 ? (
-                  <div className="leaderboard-empty">
-                    No scores yet. Be the first to play!
-                  </div>
-                ) : (
-                  entries.slice(0, 10).map((entry, idx) => {
-                    const isCurrentUser = entry.email === currentEmail;
-                    return (
-                      <motion.div
-                        key={entry.email}
-                        className={`leaderboard-row ${isCurrentUser ? 'current-user' : ''} ${idx < 3 ? 'top-three' : ''}`}
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: idx * 0.06 }}
-                      >
-                        <div className="lb-rank">
-                          {idx < 3 ? (
-                            <span className="lb-medal">{RANK_MEDALS[idx]}</span>
-                          ) : (
-                            <span className="lb-rank-num">#{idx + 1}</span>
-                          )}
-                        </div>
-                        <div className="lb-user">
-                          <div className="lb-avatar">
-                            {entry.email.charAt(0).toUpperCase()}
-                          </div>
-                          <span className="lb-email">{entry.email}</span>
-                          {isCurrentUser && <span className="lb-you-badge">YOU</span>}
-                        </div>
-                        <div className="lb-score">{entry.score.toLocaleString()}</div>
-                      </motion.div>
-                    );
-                  })
-                )}
-              </div>
+                {entries.map((entry, index) => (
+                  <div
+                    key={entry.email}
+                    className="leaderboard-entry"
+                  >
+                    <div className="leaderboard-left">
+                      <span className="leaderboard-medal">
+                        {RANK_MEDALS[index] ||
+                          index + 1}
+                      </span>
 
-              <motion.button
-                className="leaderboard-close"
-                onClick={() => setIsOpen(false)}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-              >
-                ✕
-              </motion.button>
+                      <div>
+                        <div className="leaderboard-name">
+                          {entry.name}
+                        </div>
+
+                        <div className="leaderboard-email">
+                          {entry.email}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </motion.div>
           </motion.div>
         )}
